@@ -2,11 +2,12 @@ package components
 
 templ Button(path string, text string) {
 	<button
-		hx-get={path}
+		type="button"
+		hx-get={ path }
 		hx-target="#main-content"
 		hx-push-url="true"
-		class="text-brand-light hover:bg-brand-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+		class="inline-flex items-center justify-center min-h-[40px] sm:min-h-[38px] text-brand-light hover:bg-brand-accent active:bg-brand-accent/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer touch-manipulation select-none whitespace-nowrap"
 	>
-		{text}
+		{ text }
 	</button>
 }

@@ -28,7 +28,7 @@ func ArticleResult(doc *Document) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div id=\"article-result-container\" class=\"h-64 bg-brand-dark border-2 border-blue-500 rounded-md p-3 flex flex-col relative shrink-0\"><div class=\"flex justify-between items-center mb-3 shrink-0\"><div class=\"bg-brand-surface border border-brand-accent px-3 py-1 rounded-md text-xs text-brand-light w-3/4 truncate\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div id=\"article-result-container\" class=\"min-h-[16rem] h-64 sm:h-72 bg-brand-dark border-2 border-blue-500 rounded-md p-2.5 sm:p-3 flex flex-col relative shrink-0 min-w-0\"><div class=\"flex items-center justify-between gap-2 mb-2.5 sm:mb-3 shrink-0 min-w-0\"><div class=\"flex-1 min-w-0 bg-brand-surface border border-brand-accent px-3 py-1.5 sm:py-1 rounded-md text-xs text-brand-light truncate\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -36,7 +36,7 @@ func ArticleResult(doc *Document) templ.Component {
 			var templ_7745c5c3_Var2 string
 			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(doc.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 10, Col: 31}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 10, Col: 16}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 			if templ_7745c5c3_Err != nil {
@@ -60,46 +60,46 @@ func ArticleResult(doc *Document) templ.Component {
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("/documents/%s", doc.ID)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 18, Col: 68}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 18, Col: 53}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" hx-target=\"#article-result-container\" hx-swap=\"outerHTML\" hx-confirm=\"Are you sure you want to delete this document?\" class=\"bg-red-950/60 hover:bg-red-900 border border-red-700 text-red-200 px-3 py-1 rounded-md text-xs transition-colors cursor-pointer\">Delete</button>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" hx-target=\"#article-result-container\" hx-swap=\"outerHTML\" hx-confirm=\"Are you sure you want to delete this document?\" class=\"min-h-[36px] sm:min-h-0 bg-red-950/60 hover:bg-red-900 active:bg-red-800 border border-red-700 text-red-200 px-3 py-1.5 sm:py-1 rounded-md text-xs font-medium transition-colors cursor-pointer shrink-0 touch-manipulation\">Delete</button>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<button type=\"button\" disabled class=\"bg-red-950/30 border border-red-900/40 text-red-400/40 px-3 py-1 rounded-md text-xs cursor-not-allowed\">Delete</button>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<button type=\"button\" disabled class=\"min-h-[36px] sm:min-h-0 bg-red-950/30 border border-red-900/50 text-red-300/75 px-3 py-1.5 sm:py-1 rounded-md text-xs cursor-not-allowed shrink-0\">Delete</button>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div><div id=\"article-result-content\" class=\"flex-1 min-h-0 w-full overflow-hidden rounded bg-white\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div><div id=\"article-result-content\" class=\"flex-1 min-h-0 w-full overflow-hidden rounded bg-white flex flex-col\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if doc != nil && doc.Content != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<iframe src=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<iframe title=\"Document article preview\" src=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(SafeDataURI(doc.Content)).ResolveURL(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 39, Col: 50}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/ArticleResult.templ`, Line: 40, Col: 35}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" class=\"w-full h-full border-0 block\"></iframe>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" class=\"w-full flex-1 min-h-0 h-full border-0 block\"></iframe>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"flex items-center justify-center h-full bg-brand-dark\"><span class=\"text-brand-accent/60 italic\">No document selected or found.</span></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"flex-1 flex items-center justify-center h-full bg-brand-dark p-4 text-center\"><span class=\"text-brand-light/75 italic text-xs sm:text-sm\">No document selected or found.</span></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

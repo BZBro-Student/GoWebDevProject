@@ -1,23 +1,110 @@
 package components
 
 templ Navbar() {
-	<nav class="w-full bg-brand-dark text-brand-light shadow-md antialiased">
-		<div class="mw-full px-4 sm:px-6 lg:px-8">
-			<div class="flex items-center justify-between h-16">
-				<div class="flex items-center space-x-4 ">
+	<nav class="w-full bg-brand-dark text-brand-light border-b border-brand-surface shadow-md antialiased sticky top-0 z-40">
+		<div class="w-full px-3 sm:px-6 lg:px-8">
+			<div class="flex items-center justify-between h-14 sm:h-16">
+				<!-- Mobile Menu Button & Active Brand Title -->
+				<div class="flex items-center gap-2 md:hidden">
+					<button
+						type="button"
+						id="mobile-menu-toggle"
+						aria-controls="mobile-nav-menu"
+						aria-expanded="false"
+						aria-label="Toggle navigation menu"
+						onclick="toggleMobileNav()"
+						class="inline-flex items-center justify-center w-10 h-10 rounded-md text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors cursor-pointer touch-manipulation"
+					>
+						<svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+						</svg>
+						<svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+						</svg>
+					</button>
+					<a href="/" class="text-base font-bold tracking-wide text-brand-light">
+						AGoTTHT
+					</a>
+				</div>
+
+				<!-- Mobile Quick Access Links -->
+				<div class="flex items-center gap-1.5 md:hidden">
+					<a
+						href="/"
+						class="px-2.5 py-1.5 rounded-md text-xs font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 border border-brand-surface transition-colors touch-manipulation"
+					>
+						Desk
+					</a>
+					<a
+						href="/dictionary"
+						class="px-2.5 py-1.5 rounded-md text-xs font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 border border-brand-surface transition-colors touch-manipulation"
+					>
+						Dictionary
+					</a>
+				</div>
+
+				<!-- Desktop Primary Navigation -->
+				<div class="hidden md:flex items-center space-x-2 lg:space-x-4">
 					//TODO: All of these should lead to login page if they are not logged in
-					@Button("/","Desk")
+					@Button("/", "Desk")
 					@Button("/dictionary", "Dictionary")
 					@Button("/community", "Community")
 					@Button("/tutorial", "Tutorial")
 					//TODO: User management needs to hide admin when the user is not an admin
 					@Button("/admin", "Admin")
 				</div>
-				<div class="flex items-center space-x-4">
+
+				<!-- Desktop Secondary Navigation -->
+				<div class="hidden md:flex items-center space-x-2 lg:space-x-4">
 					@Button("/help", "Help")
 					@Button("/settings", "Settings")
 				</div>
 			</div>
 		</div>
+
+		<!-- Collapsible Mobile Drawer -->
+		<div id="mobile-nav-menu" class="hidden md:hidden border-t border-brand-surface bg-brand-dark px-3 pt-2 pb-4 space-y-1">
+			<a href="/" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+				Desk
+			</a>
+			<a href="/dictionary" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+				Dictionary
+			</a>
+			<a href="/community" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+				Community
+			</a>
+			<a href="/tutorial" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+				Tutorial
+			</a>
+			<a href="/admin" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+				Admin
+			</a>
+			<div class="border-t border-brand-surface my-2 pt-2 space-y-1">
+				<a href="/help" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+					Help
+				</a>
+				<a href="/settings" class="block w-full px-3 py-2.5 rounded-md text-sm font-medium text-brand-light hover:bg-brand-surface active:bg-brand-accent/80 transition-colors touch-manipulation">
+					Settings
+				</a>
+			</div>
+		</div>
 	</nav>
+
+	<script>
+		function toggleMobileNav() {
+			const menu = document.getElementById('mobile-nav-menu');
+			const toggleBtn = document.getElementById('mobile-menu-toggle');
+			const openIcon = document.getElementById('mobile-menu-icon-open');
+			const closeIcon = document.getElementById('mobile-menu-icon-close');
+			if (!menu || !toggleBtn) return;
+
+			const isHidden = menu.classList.contains('hidden');
+			menu.classList.toggle('hidden', !isHidden);
+			toggleBtn.setAttribute('aria-expanded', String(isHidden));
+			if (openIcon && closeIcon) {
+				openIcon.classList.toggle('hidden', isHidden);
+				closeIcon.classList.toggle('hidden', !isHidden);
+			}
+		}
+	</script>
 }

@@ -34,7 +34,7 @@ func DocumentSearch() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"w-full max-w-md p-4 bg-brand-dark text-brand-light border border-brand-surface rounded-2xl shadow-md antialiased flex flex-col gap-4\"><form hx-get=\"/documents/search\" hx-target=\"#search-results\" hx-swap=\"innerHTML\" hx-trigger=\"submit, keyup changed delay:300ms from:#search-input\" class=\"flex flex-col gap-3\"><div><input type=\"search\" name=\"q\" id=\"search-input\" placeholder=\"Search here...\" class=\"block w-full px-3 py-2 bg-brand-surface text-brand-light placeholder:text-brand-light/60 border border-brand-surface rounded-md focus:ring-2 focus:ring-brand-accent outline-none text-sm transition-colors\"></div><div><button type=\"submit\" class=\"w-full text-brand-light hover:bg-brand-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer bg-brand-surface\">Search</button></div></form><div id=\"search-results\" class=\"max-h-64 overflow-y-auto p-3 bg-brand-surface/40 border border-brand-surface rounded-md flex flex-col gap-2 text-sm\"><p class=\"text-xs text-brand-light/60 text-center py-6\">Type above to search documents...</p></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"w-full lg:max-w-md min-w-0 p-3 sm:p-4 bg-brand-dark text-brand-light border border-brand-surface rounded-2xl shadow-md antialiased flex flex-col gap-3 sm:gap-4 box-border\"><form hx-get=\"/documents/search\" hx-target=\"#search-results\" hx-swap=\"innerHTML\" hx-trigger=\"submit, keyup changed delay:300ms from:#doc-search-input, search from:#doc-search-input\" class=\"flex flex-col gap-2.5 sm:gap-3 min-w-0\"><div class=\"min-w-0\"><input type=\"search\" name=\"q\" id=\"doc-search-input\" placeholder=\"Search here...\" autocomplete=\"off\" class=\"block w-full min-w-0 px-3 py-2 bg-brand-surface text-brand-light placeholder:text-brand-light/70 border border-brand-surface rounded-md focus:ring-2 focus:ring-brand-accent outline-none text-base sm:text-sm transition-colors\"></div><div><button type=\"submit\" class=\"w-full min-h-[42px] sm:min-h-0 text-brand-light hover:bg-brand-accent active:bg-brand-accent/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer bg-brand-surface touch-manipulation\">Search</button></div></form><div id=\"search-results\" class=\"max-h-56 sm:max-h-64 overflow-y-auto overscroll-contain p-2.5 sm:p-3 bg-brand-surface/40 border border-brand-surface rounded-md flex flex-col gap-1.5 sm:gap-2 text-sm min-w-0\"><p class=\"text-xs text-brand-light/75 text-center py-6\">Type above to search documents...</p></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -60,26 +60,26 @@ func SearchResultsList(results []SearchResultItem) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
 		if len(results) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"text-xs text-brand-light/60 text-center py-4\">No matching documents found.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"text-xs text-brand-light/75 text-center py-4\">No matching documents found.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
 			for _, item := range results {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<button hx-get=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<button type=\"button\" hx-get=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("/documents/%s/load", item.ID)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/documentsearch.templ`, Line: 58, Col: 67}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/documentsearch.templ`, Line: 58, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" hx-target=\"#pane-source\" hx-swap=\"innerHTML\" class=\"w-full text-left p-2.5 rounded-md hover:bg-brand-surface transition-colors border border-transparent hover:border-brand-accent/40 group cursor-pointer\"><div class=\"font-medium text-xs text-brand-light group-hover:text-white\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" hx-target=\"#pane-source\" hx-swap=\"innerHTML\" class=\"w-full min-w-0 min-h-[44px] text-left p-2.5 rounded-md hover:bg-brand-surface active:bg-brand-surface transition-colors border border-transparent hover:border-brand-accent/50 group cursor-pointer touch-manipulation\"><div class=\"font-medium text-xs text-brand-light group-hover:text-white break-words\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -97,14 +97,14 @@ func SearchResultsList(results []SearchResultItem) templ.Component {
 					return templ_7745c5c3_Err
 				}
 				if item.Match != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"text-[11px] text-brand-light/60 truncate mt-0.5\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"text-xs text-brand-light/75 truncate mt-0.5\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var5 string
 					templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(item.Match)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/documentsearch.templ`, Line: 65, Col: 93}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/documentsearch.templ`, Line: 65, Col: 74}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 					if templ_7745c5c3_Err != nil {

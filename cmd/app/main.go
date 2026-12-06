@@ -66,7 +66,9 @@ func main() {
 	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", fs))
 	mux.HandleFunc("GET /api/health", handler.HandleHealth)
-
+	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "static/image/gutenberg.ico")
+	})
 	// Auth
 	mux.HandleFunc("GET /login", handler.HandleLogin)
 	mux.HandleFunc("GET /auth/github", handler.HandleGitHubLogin(sessionManager))

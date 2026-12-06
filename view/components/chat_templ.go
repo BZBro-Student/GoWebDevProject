@@ -36,7 +36,7 @@ func Chat() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"flex flex-col gap-2 w-full max-w-sm\"><span class=\"text-sm font-medium text-brand-light\">Live Chat</span><div class=\"flex flex-col h-96 w-full border border-brand-surface rounded-md bg-brand-surface/10 overflow-hidden\"><!-- Polling Container (Fetches every 1 second) --><div id=\"chat-messages\" hx-get=\"/api/chat/messages\" hx-trigger=\"load, every 1s\" hx-swap=\"innerHTML scroll:bottom\" class=\"flex-1 p-3 overflow-y-auto space-y-2 flex flex-col\"><!-- Messages render here --></div><!-- Message Input Form --><form hx-post=\"/api/chat/messages\" hx-target=\"#chat-messages\" hx-swap=\"innerHTML scroll:bottom\" hx-on::after-request=\"if(event.detail.successful) this.reset();\" class=\"p-2 border-t border-brand-surface mt-auto flex flex-col gap-1\"><div class=\"flex items-center gap-2 px-3 py-1 bg-brand-surface border border-brand-surface rounded-full focus-within:ring-2 focus-within:ring-brand-accent\"><input type=\"text\" name=\"message\" maxlength=\"100\" required autocomplete=\"off\" placeholder=\"Message (max 100 chars)...\" class=\"w-full bg-transparent text-brand-light placeholder:text-brand-light/60 outline-none text-sm\"> <button type=\"submit\" class=\"px-3 py-1 text-brand-light hover:bg-brand-accent hover:text-white rounded-full text-xs font-medium border border-brand-surface transition-colors cursor-pointer shrink-0\">send</button></div></form></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"flex flex-col gap-2 w-full lg:max-w-sm min-w-0\"><span class=\"text-sm font-medium text-brand-light\">Live Chat</span><div class=\"flex flex-col h-80 sm:h-96 w-full min-w-0 border border-brand-surface rounded-md bg-brand-surface/10 overflow-hidden\"><!-- Polling Container (Fetches every 1 second) --><div id=\"chat-messages\" hx-get=\"/api/chat/messages\" hx-trigger=\"load, every 1s\" hx-swap=\"innerHTML scroll:bottom\" class=\"flex-1 p-3 overflow-y-auto overscroll-contain space-y-2.5 flex flex-col min-w-0\"><!-- Messages render here --></div><!-- Message Input Form --><form hx-post=\"/api/chat/messages\" hx-target=\"#chat-messages\" hx-swap=\"innerHTML scroll:bottom\" hx-on::after-request=\"if(event.detail.successful) this.reset();\" class=\"p-2 border-t border-brand-surface mt-auto flex flex-col gap-1 shrink-0\"><div class=\"flex items-center gap-2 pl-3 pr-1.5 py-1 bg-brand-surface border border-brand-surface rounded-full focus-within:ring-2 focus-within:ring-brand-accent min-w-0\"><input type=\"text\" name=\"message\" maxlength=\"100\" required autocomplete=\"off\" placeholder=\"Message (max 100 chars)...\" class=\"w-full min-w-0 bg-transparent text-brand-light placeholder:text-brand-light/60 outline-none text-base sm:text-sm\"> <button type=\"submit\" class=\"px-3.5 py-1.5 sm:py-1 text-brand-light hover:bg-brand-accent active:bg-brand-accent/80 hover:text-white rounded-full text-xs font-medium border border-brand-surface transition-colors cursor-pointer shrink-0 touch-manipulation\">Send</button></div></form></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -62,20 +62,20 @@ func ChatMessages(messages []ChatMessage, currentUserID string, isAdmin bool) te
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
 		if len(messages) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"text-xs text-brand-light/40 italic text-center py-4 my-auto\">No active chat messages. Say hello!</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"text-xs text-brand-light/75 italic text-center py-4 my-auto\">No active chat messages. Say hello!</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
 			for _, msg := range messages {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"flex items-start justify-between gap-1 group text-xs\"><div class=\"break-words max-w-[85%]\"><span class=\"font-semibold text-blue-400 mr-1.5\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"flex items-start justify-between gap-2 group text-xs min-w-0\"><div class=\"break-words min-w-0 flex-1 leading-relaxed\"><span class=\"font-semibold text-blue-400 mr-1.5\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(msg.Username)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 67, Col: 83}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 67, Col: 68}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
@@ -88,20 +88,20 @@ func ChatMessages(messages []ChatMessage, currentUserID string, isAdmin bool) te
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(msg.Message)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 68, Col: 67}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 68, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</span></div><div class=\"flex items-center gap-1 shrink-0\"><span class=\"text-[10px] text-brand-light/40\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</span></div><div class=\"flex items-center gap-1.5 shrink-0\"><span class=\"text-[11px] text-brand-light/70\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(msg.CreatedAt)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 71, Col: 81}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 71, Col: 66}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 				if templ_7745c5c3_Err != nil {
@@ -119,13 +119,13 @@ func ChatMessages(messages []ChatMessage, currentUserID string, isAdmin bool) te
 					var templ_7745c5c3_Var6 string
 					templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("/api/chat/messages/%s", msg.ID)).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 75, Col: 84}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `view/components/chat.templ`, Line: 75, Col: 63}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" hx-target=\"#chat-messages\" hx-swap=\"innerHTML\" class=\"text-red-400 hover:text-red-300 opacity-0 group-hover:opacity-100 transition-opacity ml-1 font-bold text-xs\" title=\"Delete Message\">&times;</button>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" hx-target=\"#chat-messages\" hx-swap=\"innerHTML\" aria-label=\"Delete message\" class=\"inline-flex items-center justify-center w-6 h-6 sm:w-5 sm:h-5 rounded text-red-400 hover:text-red-300 hover:bg-red-500/10 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-opacity font-bold text-sm cursor-pointer touch-manipulation\" title=\"Delete Message\">&times;</button>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}

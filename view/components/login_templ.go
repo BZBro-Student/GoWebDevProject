@@ -26,7 +26,7 @@ func Login() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"min-h-screen flex items-center justify-center bg-brand-dark p-4\"><div class=\"w-80 h-80 bg-brand-surface border border-brand-accent/40 rounded-2xl flex flex-col items-center justify-center text-center p-6 gap-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]\"><h1 class=\"text-brand-light text-xl font-semibold m-0\">Login via GitHub!</h1><a href=\"/auth/github\" class=\"btn\">Login</a></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"min-h-dvh flex items-center justify-center bg-brand-dark px-4 py-8 box-border\"><div class=\"w-full max-w-xs sm:max-w-sm min-h-[18rem] bg-brand-surface border border-brand-accent/60 rounded-2xl flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5)]\"><div class=\"space-y-2\"><h1 class=\"text-brand-light text-xl sm:text-2xl font-semibold m-0\">Login via GitHub!</h1><p class=\"text-xs sm:text-sm text-brand-light/75\">Sign in to access your translation desk and personal dictionary.</p></div><a href=\"/auth/github\" class=\"btn w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-accent hover:bg-brand-accent/90 active:bg-brand-accent/80 text-white font-semibold text-sm transition-colors touch-manipulation\">Login with GitHub</a></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

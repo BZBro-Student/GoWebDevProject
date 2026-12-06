@@ -1,35 +1,35 @@
 package components
 
 templ Settings(username string) {
-	<div class="flex gap-4 w-full h-[calc(100vh-60px)] p-4 box-border">
+	<div class="flex flex-col lg:flex-row gap-4 w-full flex-1 min-h-0 p-3 sm:p-4 box-border">
 		// Main Settings Content Panel
-		<div class="flex-1 bg-brand-dark text-brand-light border border-[#444444] rounded-md p-6 overflow-y-auto space-y-6 box-border leading-relaxed">
+		<div class="flex-1 min-w-0 bg-brand-dark text-brand-light border border-[#444444] rounded-md p-4 sm:p-6 lg:overflow-y-auto overscroll-contain space-y-5 sm:space-y-6 box-border leading-relaxed">
 			// Header
-			<div class="border-b border-[#444444] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-				<div>
-					<h1 class="text-2xl font-bold text-white mb-1">Account &amp; Privacy Settings</h1>
-					<p class="text-sm text-brand-light/80">
+			<div class="border-b border-[#444444] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+				<div class="min-w-0">
+					<h1 class="text-xl sm:text-2xl font-bold text-white mb-1">Account &amp; Privacy Settings</h1>
+					<p class="text-xs sm:text-sm text-brand-light/85">
 						Manage your interface theme, review how your data is handled, or delete your stored records.
 					</p>
 				</div>
 				if username != "" {
-					<span class="text-xs font-mono bg-[#262626] border border-[#383838] px-3 py-1.5 rounded text-gray-300 self-start sm:self-auto">
+					<span class="text-xs font-mono bg-[#262626] border border-[#383838] px-3 py-1.5 rounded text-gray-200 self-start sm:self-auto shrink-0 max-w-full truncate">
 						Signed in as <strong class="text-white">{ username }</strong>
 					</span>
 				}
 			</div>
 
 			// Feedback Banner Target for HTMX Responses
-			<div id="settings-feedback"></div>
+			<div id="settings-feedback" role="status" aria-live="polite"></div>
 
 			// SECTION 1: Appearance (Dark / Light Mode)
 			<section class="space-y-3">
-				<h2 class="text-lg font-semibold text-white flex items-center gap-2">
-					<span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded font-mono">APPEARANCE</span>
-					Interface Theme
+				<h2 class="text-base sm:text-lg font-semibold text-white flex flex-wrap items-center gap-2">
+					<span class="bg-blue-700 text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">APPEARANCE</span>
+					<span>Interface Theme</span>
 				</h2>
-				<div class="bg-[#262626] border border-[#383838] rounded-lg p-4 space-y-3 text-sm">
-					<p class="text-brand-light/90 text-xs">
+				<div class="bg-[#262626] border border-[#383838] rounded-lg p-3.5 sm:p-4 space-y-3 text-sm">
+					<p class="text-gray-200 text-xs leading-relaxed">
 						Choose your preferred color scheme. Your selection is saved locally in your browser and applied immediately across the Desk, Community, and Tutorials.
 					</p>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -37,26 +37,28 @@ templ Settings(username string) {
 						<button
 							type="button"
 							id="btn-theme-dark"
+							aria-pressed="true"
 							onclick="setAppTheme('dark')"
-							class="theme-card flex items-center justify-between p-3.5 rounded-lg border border-[#444444] bg-[#1e1e1e] text-left transition-all cursor-pointer"
+							class="theme-card flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[#444444] bg-[#1e1e1e] text-left transition-all cursor-pointer touch-manipulation min-w-0"
 						>
-							<div class="space-y-0.5">
+							<div class="space-y-0.5 min-w-0">
 								<span class="text-white font-semibold text-sm block">Dark Mode</span>
-								<span class="text-gray-400 text-xs block">Low-glare dark workspace (Default)</span>
+								<span class="text-gray-200 text-xs block">Low-glare dark workspace (Default)</span>
 							</div>
-							<span class="w-5 h-5 rounded-full bg-[#121212] border border-[#555555] shrink-0"></span>
+							<span class="w-5 h-5 rounded-full bg-[#121212] border border-[#666666] shrink-0"></span>
 						</button>
 
 						// Light Mode Option
 						<button
 							type="button"
 							id="btn-theme-light"
+							aria-pressed="false"
 							onclick="setAppTheme('light')"
-							class="theme-card flex items-center justify-between p-3.5 rounded-lg border border-[#444444] bg-[#1e1e1e] text-left transition-all cursor-pointer"
+							class="theme-card flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[#444444] bg-[#1e1e1e] text-left transition-all cursor-pointer touch-manipulation min-w-0"
 						>
-							<div class="space-y-0.5">
+							<div class="space-y-0.5 min-w-0">
 								<span class="text-white font-semibold text-sm block">Light Mode</span>
-								<span class="text-gray-400 text-xs block">High-contrast daylight workspace</span>
+								<span class="text-gray-200 text-xs block">High-contrast daylight workspace</span>
 							</div>
 							<span class="w-5 h-5 rounded-full bg-[#f3f4f6] border border-[#9ca3af] shrink-0"></span>
 						</button>
@@ -66,37 +68,37 @@ templ Settings(username string) {
 
 			// SECTION 2: Data Handling & Privacy Policy
 			<section class="space-y-3">
-				<h2 class="text-lg font-semibold text-white flex items-center gap-2">
-					<span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded font-mono">PRIVACY</span>
-					Data Handling Policy
+				<h2 class="text-base sm:text-lg font-semibold text-white flex flex-wrap items-center gap-2">
+					<span class="bg-emerald-800 text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">PRIVACY</span>
+					<span>Data Handling Policy</span>
 				</h2>
-				<div class="bg-[#262626] border border-[#383838] rounded-lg p-4 space-y-3 text-xs">
-					<p class="text-sm text-brand-light/90">
+				<div class="bg-[#262626] border border-[#383838] rounded-lg p-3.5 sm:p-4 space-y-3 text-xs">
+					<p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
 						We collect only the minimum data required to operate your translation workspace and community features. We never sell, rent, or share your personal data with third parties.
 					</p>
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1">
+						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1 min-w-0">
 							<span class="text-emerald-300 font-semibold block text-sm">1. Account &amp; Personal Dictionary</span>
-							<p class="text-gray-300 leading-relaxed">
+							<p class="text-gray-200 leading-relaxed">
 								Your login credentials, saved vocabulary definitions, and uploaded documents are stored privately in our SQLite database and linked exclusively to your account ID so your Desk translations persist across sessions.
 							</p>
 						</div>
-						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1">
+						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1 min-w-0">
 							<span class="text-emerald-300 font-semibold block text-sm">2. Ephemeral Global Chat (24h Wipe)</span>
-							<p class="text-gray-300 leading-relaxed">
+							<p class="text-gray-200 leading-relaxed">
 								Messages sent in the Global Chat sidebar are temporary. You can delete your own messages at any time, and all chat history is automatically purged from the database every <strong class="text-white">24 hours</strong>.
 							</p>
 						</div>
-						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1">
+						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1 min-w-0">
 							<span class="text-emerald-300 font-semibold block text-sm">3. Community Threads &amp; Moderation</span>
-							<p class="text-gray-300 leading-relaxed">
-								Forum posts and replies are filtered automatically to prevent profanity and abuse. If you delete your account, your authorship is stripped and attributed to <code class="text-gray-200">Anonymous</code> so ongoing discussions remain intact.
+							<p class="text-gray-200 leading-relaxed">
+								Forum posts and replies are filtered automatically to prevent profanity and abuse. If you delete your account, your authorship is stripped and attributed to <code class="text-gray-100">Anonymous</code> so ongoing discussions remain intact.
 							</p>
 						</div>
-						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1">
+						<div class="bg-[#1e1e1e] border border-[#333333] p-3.5 rounded space-y-1 min-w-0">
 							<span class="text-emerald-300 font-semibold block text-sm">4. Essential Session Cookies &amp; Local Storage</span>
-							<p class="text-gray-300 leading-relaxed">
-								We use a single strictly-necessary HTTP-only session cookie to keep you signed in, and browser <code class="text-gray-200">localStorage</code> to remember your Dark/Light theme preference. No advertising or tracking cookies are used.
+							<p class="text-gray-200 leading-relaxed">
+								We use a single strictly-necessary HTTP-only session cookie to keep you signed in, and browser <code class="text-gray-100">localStorage</code> to remember your Dark/Light theme preference. No advertising or tracking cookies are used.
 							</p>
 						</div>
 					</div>
@@ -105,17 +107,17 @@ templ Settings(username string) {
 
 			// SECTION 3: Data Deletion & Danger Zone
 			<section class="space-y-3 pt-2 border-t border-[#444444]">
-				<h2 class="text-lg font-semibold text-red-400 flex items-center gap-2">
-					<span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded font-mono">DANGER ZONE</span>
-					Delete Your Data
+				<h2 class="text-base sm:text-lg font-semibold text-red-300 flex flex-wrap items-center gap-2">
+					<span class="bg-red-700 text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">DANGER ZONE</span>
+					<span>Delete Your Data</span>
 				</h2>
 
 				<div class="space-y-3">
 					// Reset Dictionary Data Only
-					<div class="bg-[#262626] border border-[#383838] rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-						<div class="space-y-1">
+					<div class="bg-[#262626] border border-[#383838] rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+						<div class="space-y-1 min-w-0">
 							<h3 class="text-white font-semibold text-sm">Reset Personal Dictionary</h3>
-							<p class="text-xs text-gray-300">
+							<p class="text-xs text-gray-200 leading-relaxed">
 								Permanently delete all saved words and definitions from your personal dictionary. Your account and forum posts will remain intact, and Desk documents will revert to <code class="text-yellow-300 font-mono">[unknown]</code> tokens.
 							</p>
 						</div>
@@ -125,17 +127,17 @@ templ Settings(username string) {
 							hx-target="#settings-feedback"
 							hx-swap="innerHTML"
 							hx-confirm="Are you sure you want to delete ALL entries in your personal dictionary? This cannot be undone."
-							class="px-4 py-2 rounded bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-600/50 text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+							class="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-4 py-2 rounded bg-amber-900/40 hover:bg-amber-800/50 active:bg-amber-800/60 text-amber-200 border border-amber-600/60 text-xs font-semibold transition-colors shrink-0 cursor-pointer touch-manipulation"
 						>
 							Clear Dictionary Data
 						</button>
 					</div>
 
 					// Permanent Account & Full Data Deletion
-					<div class="bg-red-950/20 border border-red-800/50 rounded-lg p-4 space-y-3">
+					<div class="bg-red-950/30 border border-red-800/60 rounded-lg p-3.5 sm:p-4 space-y-3">
 						<div class="space-y-1">
-							<h3 class="text-red-300 font-semibold text-sm">Delete Account &amp; All Associated Data</h3>
-							<p class="text-xs text-gray-300">
+							<h3 class="text-red-200 font-semibold text-sm">Delete Account &amp; All Associated Data</h3>
+							<p class="text-xs text-gray-200 leading-relaxed">
 								Permanently erase your user account, personal dictionary, active chat messages, and session data. Any forum threads or replies you created will be anonymized to <strong class="text-white">Anonymous</strong>. This action is immediate and irreversible.
 							</p>
 						</div>
@@ -149,15 +151,18 @@ templ Settings(username string) {
 							<input
 								type="text"
 								name="confirm_delete"
+								aria-label="Type DELETE to confirm account deletion"
 								required
 								pattern="DELETE"
 								placeholder="Type DELETE to confirm"
 								autocomplete="off"
-								class="bg-[#1e1e1e] border border-red-800/60 focus:border-red-500 rounded px-3 py-2 text-xs text-white placeholder-gray-500 outline-none sm:w-56 font-mono"
+								autocapitalize="characters"
+								spellcheck="false"
+								class="bg-[#1e1e1e] border border-red-700/70 focus:border-red-400 rounded px-3 py-2 text-base sm:text-xs text-white placeholder-gray-300 outline-none w-full sm:w-56 font-mono"
 							/>
 							<button
 								type="submit"
-								class="px-4 py-2 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+								class="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-4 py-2 rounded bg-red-700 hover:bg-red-600 active:bg-red-800 text-white text-xs font-semibold transition-colors cursor-pointer touch-manipulation shrink-0"
 							>
 								Permanently Delete My Account
 							</button>
@@ -180,10 +185,14 @@ templ Settings(username string) {
 
 			if (current === 'light') {
 				lightBtn.classList.add('ring-2', 'ring-blue-500', 'border-blue-500');
+				lightBtn.setAttribute('aria-pressed', 'true');
 				darkBtn.classList.remove('ring-2', 'ring-blue-500', 'border-blue-500');
+				darkBtn.setAttribute('aria-pressed', 'false');
 			} else {
 				darkBtn.classList.add('ring-2', 'ring-blue-500', 'border-blue-500');
+				darkBtn.setAttribute('aria-pressed', 'true');
 				lightBtn.classList.remove('ring-2', 'ring-blue-500', 'border-blue-500');
+				lightBtn.setAttribute('aria-pressed', 'false');
 			}
 		}
 

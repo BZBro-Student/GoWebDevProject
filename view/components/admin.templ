@@ -1,65 +1,70 @@
 package components
 
 templ Admin() {
-    <div class="flex gap-4 w-full h-screen p-4 text-brand-light bg-brand-dark">
-        <div class="flex-1 flex flex-col gap-4 min-h-0 overflow-auto">
-            <div class="flex items-start justify-between gap-6 shrink-0">
-                <!-- Upload Form -->
-                <form
-                    hx-post="/upload"
-                    hx-encoding="multipart/form-data"
-                    hx-target="#terminal-out"
-                    hx-swap="innerHTML"
-                    class="flex flex-col items-end gap-2"
-                >
-                    <input
-                        type="file"
-                        name="doc_file"
-                        required
-                        class="bg-brand-dark border border-brand-accent text-brand-light rounded-md px-3 py-1.5 text-xs file:mr-2 file:py-1 file:px-2 file:border-0 file:rounded-md file:bg-brand-surface file:text-brand-light file:hover:bg-brand-accent cursor-pointer outline-none focus:border-blue-500 min-w-[200px]"
-                    />
-                    <button
-                        type="submit"
-                        class="bg-brand-surface hover:bg-brand-accent border border-brand-accent text-brand-light px-4 py-1 rounded-md text-xs transition-colors cursor-pointer"
-                    >
-                        Add
-                    </button>
-                </form>
-                <!-- Search Form -->
-                <form
-                    hx-get="/search"
-                    hx-target="#article-result-container"
-                    hx-swap="outerHTML"
-                    class="flex items-center gap-2"
-                >
-                    <input
-                        type="text"
-                        name="q"
-                        placeholder="Search"
-                        class="bg-brand-dark border border-brand-accent text-brand-light rounded-md px-3 py-1.5 text-sm outline-none focus:border-blue-500 w-48 placeholder-brand-accent"
-                    />
-                    <button
-                        type="submit"
-                        class="bg-brand-surface hover:bg-brand-accent border border-brand-accent text-brand-light px-4 py-1.5 rounded-md text-sm transition-colors cursor-pointer"
-                    >
-                        Submit
-                    </button>
-                </form>
-            </div>
+	<div class="flex flex-col lg:flex-row gap-4 w-full flex-1 min-h-0 p-3 sm:p-4 text-brand-light bg-brand-dark box-border">
+		<div class="flex-1 flex flex-col gap-4 min-w-0 min-h-0 lg:overflow-y-auto overscroll-contain">
+			<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 shrink-0 min-w-0">
+				<!-- Upload Form -->
+				<form
+					hx-post="/upload"
+					hx-encoding="multipart/form-data"
+					hx-target="#terminal-out"
+					hx-swap="innerHTML"
+					class="w-full md:w-auto md:max-w-sm flex flex-col items-stretch sm:items-end gap-2 min-w-0"
+				>
+					<input
+						type="file"
+						name="doc_file"
+						required
+						aria-label="Select document file to upload"
+						class="w-full min-w-0 bg-brand-dark border border-brand-accent text-brand-light rounded-md px-3 py-2 text-xs file:mr-2.5 file:py-1.5 file:px-2.5 file:border-0 file:rounded-md file:bg-brand-surface file:text-brand-light hover:file:bg-brand-accent file:cursor-pointer cursor-pointer outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+					/>
+					<button
+						type="submit"
+						class="w-full sm:w-auto min-h-[40px] sm:min-h-0 bg-brand-surface hover:bg-brand-accent active:bg-brand-accent/80 border border-brand-accent text-brand-light hover:text-white px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer touch-manipulation"
+					>
+						Add
+					</button>
+				</form>
 
-            <!-- Article Result Container -->
-            @ArticleResult(nil)
+				<!-- Search Form -->
+				<form
+					hx-get="/search"
+					hx-target="#article-result-container"
+					hx-swap="outerHTML"
+					class="w-full md:w-auto flex items-stretch sm:items-center gap-2 min-w-0"
+				>
+					<input
+						type="search"
+						name="q"
+						placeholder="Search"
+						aria-label="Search documents"
+						class="flex-1 min-w-0 md:w-56 bg-brand-dark border border-brand-accent text-brand-light rounded-md px-3 py-2 text-base sm:text-sm outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-brand-light/70 transition-colors"
+					/>
+					<button
+						type="submit"
+						class="min-h-[42px] sm:min-h-0 bg-brand-surface hover:bg-brand-accent active:bg-brand-accent/80 border border-brand-accent text-brand-light hover:text-white px-4 py-2 sm:py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer shrink-0 touch-manipulation"
+					>
+						Submit
+					</button>
+				</form>
+			</div>
 
-            <!-- Terminal Output -->
-            <div
-                id="terminal-out"
-                class="bg-brand-dark border border-brand-accent rounded-md p-4 flex-1 min-h-[160px] flex items-center justify-center font-mono text-sm overflow-auto"
-            >
-                <span class="text-3xl text-brand-accent font-light">Terminal Out</span>
-            </div>
-        </div>
-        
-        <!-- Right SideBar Column -->
-        @SideBar([]templ.Component{Chat()})
-    </div>
+			<!-- Article Result Container -->
+			@ArticleResult(nil)
+
+			<!-- Terminal Output -->
+			<div
+				id="terminal-out"
+				role="status"
+				aria-live="polite"
+				class="bg-brand-dark border border-brand-accent rounded-md p-4 flex-1 min-h-[160px] flex items-center justify-center font-mono text-sm overflow-auto overscroll-contain min-w-0 break-words"
+			>
+				<span class="text-xl sm:text-3xl text-brand-light/75 font-light text-center">Terminal Out</span>
+			</div>
+		</div>
+
+		<!-- Right SideBar Column -->
+		@SideBar([]templ.Component{Chat()})
+	</div>
 }

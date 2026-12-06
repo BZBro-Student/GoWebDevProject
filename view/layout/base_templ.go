@@ -9,7 +9,7 @@ package layout
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-//used to generate the basic structure of the entire site, modify as needed for universal aspects of the website
+// used to generate the basic structure of the entire site, modify as needed for universal aspects of the website
 
 import "AGoTTHT/view/components"
 
@@ -30,7 +30,7 @@ func Base(content templ.Component) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\" class=\"h-full\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Language Transfer</title><script>\n\t\t\t\tif (localStorage.getItem('theme') === 'light') {\n\t\t\t\t\tdocument.documentElement.classList.add('light-mode');\n\t\t\t\t}\n\t\t\t</script><script src=\"https://unpkg.com/htmx.org@1.9.10\"></script><link rel=\"stylesheet\" href=\"/static/css/styles.css\"><script src=\"/static/js/static.js\"></script></head><body class=\"min-h-screen flex flex-col bg-brand-surface text-brand-light antialiased\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\" class=\"h-full\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Language Transfer</title><link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\"><link rel=\"icon\" href=\"/static/image/gutenberg.svg\" type=\"image/svg+xml\"><link rel=\"icon\" href=\"/static/image/gutenberg.png\" type=\"image/png\"><link rel=\"apple-touch-icon\" href=\"/static/image/gutenberg.png\"><script>\n\t\t\t\tif (localStorage.getItem('theme') === 'light') {\n\t\t\t\t\tdocument.documentElement.classList.add('light-mode');\n\t\t\t\t}\n\t\t\t</script><script src=\"https://unpkg.com/htmx.org@1.9.10\"></script><link rel=\"stylesheet\" href=\"/static/css/styles.css\"><script src=\"/static/js/static.js\"></script></head><body class=\"min-h-dvh flex flex-col bg-brand-surface text-brand-light antialiased overflow-x-hidden\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -46,7 +46,7 @@ func Base(content templ.Component) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</main><footer class=\"border-t border-white/10 bg-brand-surface text-brand-light/70 text-xs\"><div class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2\"><p>&copy; 2026 Language Transfer. All rights reserved.</p><nav class=\"flex items-center gap-4\"><a href=\"/tutorial\" class=\"hover:text-brand-light transition-colors\">Tutorial</a> <a href=\"/community\" class=\"hover:text-brand-light transition-colors\">Community</a> <a href=\"/help\" class=\"hover:text-brand-light transition-colors\">Help</a></nav></div></footer></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</main><footer class=\"border-t border-white/15 bg-brand-surface text-brand-light/75 text-xs pb-[env(safe-area-inset-bottom)]\"><div class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left\"><p>&copy; 2026 Language Transfer. All rights reserved.</p><nav aria-label=\"Footer navigation\" class=\"flex flex-wrap items-center justify-center gap-4\"><a href=\"/tutorial\" class=\"py-1 hover:text-brand-light underline-offset-2 hover:underline transition-colors touch-manipulation\">Tutorial</a> <a href=\"/community\" class=\"py-1 hover:text-brand-light underline-offset-2 hover:underline transition-colors touch-manipulation\">Community</a> <a href=\"/help\" class=\"py-1 hover:text-brand-light underline-offset-2 hover:underline transition-colors touch-manipulation\">Help</a></nav></div></footer></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
