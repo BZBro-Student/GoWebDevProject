@@ -98,6 +98,12 @@ Before running the application, ensure the following tools are installed on your
 4. Execute the configuration script to initialize environment variables, create databases, and launch the web server.
 5. Access the application on the configured network port.
 
+## Testing
+
+```bash
+go test ./...
+```
+
 ## Project Milestones
 
 * **Checkpoint 1:** Directory structure setup, GitHub Actions deployment setup, static HTML templates, and route handlers.
