@@ -32,11 +32,15 @@ templ DictionaryResults(props DictionaryResultsProps) {
 				for _, entry := range props.Entries {
 					<div class="p-3 sm:p-4 bg-brand-surface/40 border border-brand-surface rounded-md flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 sm:gap-4 hover:border-brand-accent transition-colors min-w-0">
 						<div class="min-w-0 flex-1">
-							<h3 class="font-bold text-brand-accent text-base sm:text-lg break-words">{ entry.ForeignWord }</h3>
-							<p class="text-xs sm:text-sm text-gray-200 mt-1 break-words leading-relaxed">{ entry.UserDefinition }</p>
+							if entry.ForeignWord != "" {
+								<h3 class="font-bold text-brand-light text-base sm:text-lg break-words">{ entry.ForeignWord }</h3>
+							}
+							if entry.UserDefinition != "" {
+								<p class="text-xs sm:text-sm text-brand-light/85 mt-1 break-words leading-relaxed">{ entry.UserDefinition }</p>
+							}
 						</div>
 						if entry.UpdateTime != "" {
-							<span class="text-xs text-gray-300 shrink-0 self-start sm:self-center">{ entry.UpdateTime }</span>
+							<span class="text-xs text-brand-light/75 shrink-0 self-start sm:self-center">{ entry.UpdateTime }</span>
 						}
 					</div>
 				}
@@ -45,7 +49,7 @@ templ DictionaryResults(props DictionaryResultsProps) {
 			<!-- Pagination Controls -->
 			if props.TotalPages > 1 {
 				<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-3 sm:pt-4 mt-2 border-t border-brand-surface text-sm shrink-0">
-					<span class="text-gray-300 text-xs text-center sm:text-left">
+					<span class="text-brand-light/75 text-xs text-center sm:text-left">
 						Page { fmt.Sprint(props.CurrentPage) } of { fmt.Sprint(props.TotalPages) } ({ fmt.Sprint(props.TotalCount) } items)
 					</span>
 					<div class="grid grid-cols-2 sm:flex gap-2">
@@ -60,7 +64,7 @@ templ DictionaryResults(props DictionaryResultsProps) {
 								Previous
 							</button>
 						} else {
-							<button type="button" disabled class="min-h-[40px] sm:min-h-0 px-3 py-1.5 sm:py-1 bg-brand-surface/40 text-gray-400 border border-brand-surface/60 rounded text-xs cursor-not-allowed">
+							<button type="button" disabled class="min-h-[40px] sm:min-h-0 px-3 py-1.5 sm:py-1 bg-brand-surface/40 text-brand-light/60 border border-brand-surface/60 rounded text-xs cursor-not-allowed">
 								Previous
 							</button>
 						}
@@ -76,7 +80,7 @@ templ DictionaryResults(props DictionaryResultsProps) {
 								Next
 							</button>
 						} else {
-							<button type="button" disabled class="min-h-[40px] sm:min-h-0 px-3 py-1.5 sm:py-1 bg-brand-surface/40 text-gray-400 border border-brand-surface/60 rounded text-xs cursor-not-allowed">
+							<button type="button" disabled class="min-h-[40px] sm:min-h-0 px-3 py-1.5 sm:py-1 bg-brand-surface/40 text-brand-light/60 border border-brand-surface/60 rounded text-xs cursor-not-allowed">
 								Next
 							</button>
 						}
